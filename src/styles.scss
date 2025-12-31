@@ -1,0 +1,225 @@
+
+// Incluir tema de Angular Material con `mat.theme()`.
+// Este mixin de Sass define variables CSS usadas para estilizar componentes de Angular Material
+// segun la especificacion de Material 3.
+// Mas info sobre tematizacion y uso en componentes personalizados en
+// https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Poppins,
+    density: 0,
+  ));
+}
+
+body {
+  // Definir la app en tema claro por defecto. Esto se puede cambiar a
+  // `dark` para habilitar tema oscuro, o a `light dark` para respetar
+  // la preferencia del sistema del usuario.
+  color-scheme: light;
+
+  // Definir fondo, tipografia y color de texto por defecto usando
+  // variables CSS del sistema de Angular Material. Mas info en
+  // https://material.angular.dev/guide/system-variables
+  background-color: var(--app-sky-1);
+  background-image:
+    radial-gradient(circle at 15% 20%, #f7fbff 0%, transparent 45%),
+    radial-gradient(circle at 85% 10%, #d9ecff 0%, transparent 48%),
+    linear-gradient(135deg, #e7f2ff 0%, #dcecff 45%, #f3f8ff 100%);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  min-height: 100%;
+  background-attachment: fixed;
+
+  // Reiniciar el margen del agente de usuario.
+  margin: 0;
+  height: 100%;
+}
+/* Puedes agregar estilos globales aqui e importar otros archivos de estilo */
+
+:root {
+  --app-sky-1: #e7f2ff;
+  --app-sky-2: #d7eaff;
+  --app-sky-3: #f7fbff;
+  --app-surface: #ffffff;
+  --app-ink: #0b1a2b;
+  --app-muted: #4b637a;
+  --app-accent: #1f6feb;
+  --app-accent-strong: #1657c6;
+  --app-border: rgba(19, 46, 73, 0.12);
+  --app-shadow: 0 18px 40px rgba(16, 44, 78, 0.12);
+}
+
+.app-toolbar {
+  background: linear-gradient(90deg, #1f6feb 0%, #3a8dff 55%, #4aa5ff 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(18, 52, 92, 0.25);
+}
+
+.app-toolbar-title {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.app-toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.app-toolbar-button {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+.app-shell {
+  max-width: 1100px;
+  margin: 28px auto 48px;
+  padding: 0 18px 48px;
+}
+
+.app-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 64px;
+  padding: 0 16px;
+}
+
+.app-card {
+  border-radius: 18px;
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+  background: var(--app-surface);
+}
+
+.app-card-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--app-ink);
+  padding-bottom: 4px;
+}
+
+.app-auth-card {
+  width: min(520px, 100%);
+  padding: 6px;
+}
+
+.app-form {
+  margin-top: 12px;
+}
+
+.app-form-field {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.app-primary-button {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.app-full {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.app-link-row {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.app-link {
+  color: var(--app-accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.app-link:hover {
+  text-decoration: underline;
+}
+
+.app-error {
+  color: #b00020;
+  margin: 8px 0;
+}
+
+.app-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.app-title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--app-ink);
+}
+
+.app-chip-row {
+  margin-top: 10px;
+}
+
+.app-chip-list .mat-mdc-chip {
+  background: #e5f0ff;
+  color: #1a4f9c;
+  border: 1px solid rgba(26, 79, 156, 0.18);
+}
+
+.app-section {
+  margin-top: 18px;
+}
+
+.app-table {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(19, 46, 73, 0.08);
+  background: #ffffff;
+}
+
+.app-table .mat-mdc-header-cell {
+  font-weight: 600;
+  color: var(--app-muted);
+  background: #f1f7ff;
+}
+
+.app-table .mat-mdc-row:hover {
+  background: #f6faff;
+}
+
+.app-paginator {
+  margin-top: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(19, 46, 73, 0.08);
+  background: #ffffff;
+}
+
+.app-dialog-title {
+  font-weight: 600;
+}
+
+.app-dialog-actions {
+  margin-top: 6px;
+}
+
+.app-animate {
+  animation: riseIn 0.45s ease-out;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

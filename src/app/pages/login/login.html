@@ -1,0 +1,28 @@
+<div class="app-center">
+  <mat-card class="app-card app-auth-card app-animate">
+    <mat-card-title class="app-card-title">Login</mat-card-title>
+    <mat-card-content>
+      <p *ngIf="error" class="app-error">{{ error }}</p>
+
+      <form class="app-form" [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="app-form-field">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="app-form-field">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password" />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid" class="app-primary-button app-full">
+          Entrar
+        </button>
+
+        <div class="app-link-row">
+          <a class="app-link" routerLink="/register">Crear cuenta</a>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
